@@ -32,6 +32,18 @@ export default function StatsPanel({
         <StatRow label="Ball Speed" value={ballSpeed.toFixed(1)} />
       </div>
       
+      {stats.episode > 10 && (
+        <div className="mt-4 p-2 bg-gray-900 rounded text-xs">
+          <div className="text-gray-400 mb-1">Learning Progress:</div>
+          <div className="text-white">
+            {averageEpisodeLength < 20 && "🔴 Early exploration"}
+            {averageEpisodeLength >= 20 && averageEpisodeLength < 50 && "🟡 Learning basics"}
+            {averageEpisodeLength >= 50 && averageEpisodeLength < 100 && "🟢 Getting better!"}
+            {averageEpisodeLength >= 100 && "✨ Skilled agent"}
+          </div>
+        </div>
+      )}
+      
       {stats.recentEpisodeLengths.length > 0 && (
         <div className="mt-4">
           <div className="text-xs text-gray-500 mb-1">Recent episodes:</div>
